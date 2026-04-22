@@ -1,5 +1,12 @@
+    <div class="navbar">
+        <a href="/genre">Genre</a>
+        <a href="/authors">Author</a>
+        <a href="/books">Books</a>
+    </div>
+
 <h2>Data Author</h2>
 <table border="1">
+<link rel="stylesheet" href="/style.css">
 <tr><th>ID</th><th>Nama</th><th>Negara</th></tr>
 
 @foreach($authors as $a)
@@ -12,4 +19,3 @@
 
 </table>
 
-<a href="/">Ke Genre</a>

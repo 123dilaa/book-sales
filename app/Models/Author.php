@@ -1,37 +1,14 @@
 <?php
+namespace App\Models;
 
-class Author
+use Illuminate\Database\Eloquent\Model;
+
+class Author extends Model
 {
-    private $authors = [
-        [
-            "id" => 1,
-            "name" => "Andrea Hirata",
-            "country" => "Indonesia"
-        ],
-        [
-            "id" => 2,
-            "name" => "Tere Liye",
-            "country" => "Indonesia"
-        ],
-        [
-            "id" => 3,
-            "name" => "J.K. Rowling",
-            "country" => "United Kingdom"
-        ],
-        [
-            "id" => 4,
-            "name" => "Stephen King",
-            "country" => "United States"
-        ],
-        [
-            "id" => 5,
-            "name" => "Agatha Christie",
-            "country" => "United Kingdom"
-        ]
-    ];
+    protected $fillable = ['name'];
 
-    public function getAllAuthors()
+    public function books()
     {
-        return $this->authors;
+        return $this->hasMany(Book::class);
     }
 }
