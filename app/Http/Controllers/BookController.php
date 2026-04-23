@@ -3,12 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\Book;
+use Illuminate\Routing\Controller;
 
 class BookController extends Controller
 {
     public function index()
     {
-        $books = Book::with('author')->get();
-        return view('books', compact('books'));
+        $books = Book::all(); // 🔥 pakai ini dulu
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $books
+        ]);
     }
 }
