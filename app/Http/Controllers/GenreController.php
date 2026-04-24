@@ -2,23 +2,32 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Genre;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class GenreController extends Controller
 {
+    // READ ALL
     public function index()
     {
-        $genres = [
-            ['id' => 1, 'name' => 'Fiction', 'description' => 'Cerita fiksi'],
-            ['id' => 2, 'name' => 'Non-Fiction', 'description' => 'Kisah nyata'],
-            ['id' => 3, 'name' => 'Science', 'description' => 'Ilmu pengetahuan'],
-            ['id' => 4, 'name' => 'Fantasy', 'description' => 'Dunia imajinasi'],
-            ['id' => 5, 'name' => 'Horror', 'description' => 'Cerita seram'],
-        ];
+        return response()->json([
+            'status' => 'success',
+            'data' => Genre::all()
+        ]);
+    }
+
+    // CREATE
+    public function store(Request $request)
+    {
+        $genre = Genre::create([
+            'name' => $request->name,
+            'description' => $request->description
+        ]);
 
         return response()->json([
             'status' => 'success',
-            'data' => $genres
+            'data' => $genre
         ]);
     }
 }
