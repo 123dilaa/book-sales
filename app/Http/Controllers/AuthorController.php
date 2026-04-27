@@ -7,89 +7,50 @@ use Illuminate\Http\Request;
 
 class AuthorController extends Controller
 {
-    // READ ALL
     public function index()
     {
-        return response()->json([
-            'status' => 'success',
-            'data' => Author::all()
-        ]);
+        return response()->json(Author::all());
     }
 
-    // SHOW
     public function show($id)
     {
-        $author = Author::find($id);
+        $data = Author::find($id);
 
-        if (!$author) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Author tidak ditemukan'
-            ], 404);
+        if (!$data) {
+            return response()->json(['message' => 'Data tidak ditemukan'], 404);
         }
 
-        return response()->json([
-            'status' => 'success',
-            'data' => $author
-        ]);
+        return response()->json($data);
     }
 
-    // CREATE
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required'
-        ]);
-
-        $author = Author::create($request->all());
-
-        return response()->json([
-            'status' => 'success',
-            'data' => $author
-        ], 201);
+        return response()->json(Author::create($request->all()));
     }
 
-    // UPDATE
     public function update(Request $request, $id)
     {
-        $author = Author::find($id);
+        $data = Author::find($id);
 
-        if (!$author) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Author tidak ditemukan'
-            ], 404);
+        if (!$data) {
+            return response()->json(['message' => 'Data tidak ditemukan'], 404);
         }
 
-        $request->validate([
-            'name' => 'required'
-        ]);
+        $data->update($request->all());
 
-        $author->update($request->all());
-
-        return response()->json([
-            'status' => 'success',
-            'data' => $author
-        ]);
+        return response()->json($data);
     }
 
-    // DELETE
     public function destroy($id)
     {
-        $author = Author::find($id);
+        $data = Author::find($id);
 
-        if (!$author) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Author tidak ditemukan'
-            ], 404);
+        if (!$data) {
+            return response()->json(['message' => 'Data tidak ditemukan'], 404);
         }
 
-        $author->delete();
+        $data->delete();
 
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Author berhasil dihapus'
-        ]);
+        return response()->json(['message' => 'Data berhasil dihapus']);
     }
 }

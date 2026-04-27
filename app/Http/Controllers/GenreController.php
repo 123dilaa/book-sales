@@ -7,91 +7,50 @@ use Illuminate\Http\Request;
 
 class GenreController extends Controller
 {
-    // READ ALL
     public function index()
     {
-        return response()->json([
-            'status' => 'success',
-            'data' => Genre::all()
-        ]);
+        return response()->json(Genre::all());
     }
 
-    // SHOW (by ID)
     public function show($id)
     {
-        $genre = Genre::find($id);
+        $data = Genre::find($id);
 
-        if (!$genre) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Genre tidak ditemukan'
-            ], 404);
+        if (!$data) {
+            return response()->json(['message' => 'Data tidak ditemukan'], 404);
         }
 
-        return response()->json([
-            'status' => 'success',
-            'data' => $genre
-        ]);
+        return response()->json($data);
     }
 
-    // CREATE
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required',
-            'description' => 'required'
-        ]);
-
-        $genre = Genre::create($request->all());
-
-        return response()->json([
-            'status' => 'success',
-            'data' => $genre
-        ], 201);
+        return response()->json(Genre::create($request->all()));
     }
 
-    // UPDATE
     public function update(Request $request, $id)
     {
-        $genre = Genre::find($id);
+        $data = Genre::find($id);
 
-        if (!$genre) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Genre tidak ditemukan'
-            ], 404);
+        if (!$data) {
+            return response()->json(['message' => 'Data tidak ditemukan'], 404);
         }
 
-        $request->validate([
-            'name' => 'required',
-            'description' => 'required'
-        ]);
+        $data->update($request->all());
 
-        $genre->update($request->all());
-
-        return response()->json([
-            'status' => 'success',
-            'data' => $genre
-        ]);
+        return response()->json($data);
     }
 
-    // DELETE
     public function destroy($id)
     {
-        $genre = Genre::find($id);
+        $data = Genre::find($id);
 
-        if (!$genre) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Genre tidak ditemukan'
-            ], 404);
+        if (!$data) {
+            return response()->json(['message' => 'Data tidak ditemukan'], 404);
         }
 
-        $genre->delete();
+        $data->delete();
 
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Genre berhasil dihapus'
-        ]);
+        return response()->json(['message' => 'Data berhasil dihapus']);
     }
 }
