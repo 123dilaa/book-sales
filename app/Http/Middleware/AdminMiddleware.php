@@ -10,10 +10,8 @@ class AdminMiddleware
     public function handle(Request $request, Closure $next)
     {
         if ($request->header('role') !== 'admin') {
-            return response()->json([
-                'message' => 'Akses ditolak'
-            ], 403);
-        }
+        return response()->json(['message' => 'Admin only'], 403);
+    }
 
         return $next($request);
     }

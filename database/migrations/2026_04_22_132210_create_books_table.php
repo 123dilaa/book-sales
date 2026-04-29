@@ -10,16 +10,16 @@ return new class extends Migration
      * Run the migrations.
      */
 public function up()
-{
-    Schema::create('books', function (Blueprint $table) {
+    {
+        Schema::create('books', function (Blueprint $table) {
         $table->id();
         $table->string('title');
-        $table->unsignedBigInteger('author_id');
-        $table->string('genre');
+
+        $table->foreignId('author_id')->constrained()->cascadeOnDelete();
+        $table->foreignId('genre_id')->constrained()->cascadeOnDelete();
+
         $table->integer('price');
         $table->timestamps();
-
-        $table->foreign('author_id')->references('id')->on('authors')->onDelete('cascade');
     });
 }
 
